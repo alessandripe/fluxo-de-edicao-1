@@ -1,0 +1,60 @@
+{
+ "descricao": "Parte 4 (CTA) fixa, igual em todos os vídeos. Mascote apontando para baixo, sem fundo. Usar por cima de um trecho do produto.",
+ "mascote": "parte4_alpha.webm",
+ "de": 1.7,
+ "ate": 8.5,
+ "posicao": "centro",
+ "altura": 780,
+ "fala": "Esse e mais um monte de achadinho tão lá no grupo! Link no perfil, cumpadi!",
+ "legendas_relativas": [
+  {
+   "de": 0.2,
+   "ate": 1.4,
+   "texto": "ESSE E MAIS UM"
+  },
+  {
+   "de": 1.4,
+   "ate": 1.9,
+   "texto": "MONTE DE"
+  },
+  {
+   "de": 1.9,
+   "ate": 2.4,
+   "texto": "ACHADINHO"
+  },
+  {
+   "de": 2.4,
+   "ate": 3.9,
+   "texto": "TÃO LÁ NO GRUPO!"
+  },
+  {
+   "de": 4.4,
+   "ate": 5.6,
+   "texto": "LINK NO PERFIL,"
+  },
+  {
+   "de": 5.6,
+   "ate": 6.6,
+   "texto": "CUMPADI!"
+  }
+ ],
+ "y_legenda": 0.3,
+ "pendente": "Recortada do vídeo 16:9 (painel do meio, x=360..910). Quando o Fellipe refizer em 9:16, rodar recortar_mascote.py e trocar o arquivo e os tempos.",
+ "shopee": {
+  "sem_voz": true,
+  "duracao": 4.5,
+  "legendas_relativas": [
+   {
+    "de": 0.2,
+    "ate": 2.2,
+    "texto": "TOCA NO PRODUTO"
+   },
+   {
+    "de": 2.2,
+    "ate": 4.5,
+    "texto": "AQUI EMBAIXO!"
+   }
+  ],
+  "obs": "Na Shopee não pode falar de grupo/outros achadinhos. Ideal: uma Parte 4 própria da Shopee gerada no Veo dizendo 'Gostou? Toca no produto aqui embaixo, cumpadi!'"
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "partes": [
+  {
+   "tipo": "cena",
+   "arquivo": "D:/Edição de videos/gemini_generated_video_a0372ad5 - párte 1 - escova eletrica.mp4",
+   "de": 1.5,
+   "ate": 7.6,
+   "legendas": [
+    {
+     "de": 0.3,
+     "ate": 1.2,
+     "texto": "REJUNTE PRETO",
+     "y": 0.47
+    },
+    {
+     "de": 1.2,
+     "ate": 1.9,
+     "texto": "ASSIM?",
+     "y": 0.47
+    },
+    {
+     "de": 2.5,
+     "ate": 3.4,
+     "texto": "ISSO TEM JEITO,",
+     "y": 0.47
+    },
+    {
+     "de": 3.4,
+     "ate": 4.1,
+     "texto": "SÔ!",
+     "y": 0.47
+    }
+   ]
+  },
+  {
+   "tipo": "produto",
+   "clipes": [
+    {
+     "arquivo": "D:/Edição de videos/escova-eletrica/_CLAUDE/shopee-comprador1.mp4",
+     "de": 16.0,
+     "dur": 1.5
+    },
+    {
+     "arquivo": "D:/Edição de videos/escova-eletrica/_CLAUDE/shopee-comprador3.mp4",
+     "de": 7.0,
+     "dur": 5.5
+    }
+   ],
+   "textos": [
+    {
+     "texto": "Escova elétrica 9 em 1",
+     "de": 0.2,
+     "y": 0.16,
+     "tamanho": 56
+    },
+    {
+     "texto": "R$ 59,99",
+     "de": 1.6,
+     "y": 0.22,
+     "tamanho": 86,
+     "cor": "0xFFD23F"
+    }
+   ]
+  },
+  {
+   "tipo": "mascote",
+   "mascote": "D:/Edição de videos/escova-eletrica/_CLAUDE/parte3_alpha.webm",
+   "de": 1.0,
+   "ate": 8.5,
+   "fundo": [
+    {
+     "arquivo": "D:/Edição de videos/escova-eletrica/_CLAUDE/shopee-comprador2.mp4",
+     "de": 0.5,
+     "dur": 7.5
+    }
+   ],
+   "posicao": "canto",
+   "altura": 794,
+   "legendas": [
+    {
+     "de": 0.2,
+     "ate": 1.6,
+     "texto": "NOVE PONTEIRA,",
+     "y": 0.3
+    },
+    {
+     "de": 1.8,
+     "ate": 2.9,
+     "texto": "UMA PRA CADA",
+     "y": 0.3
+    },
+    {
+     "de": 2.9,
+     "ate": 4.0,
+     "texto": "SUJEIRA!",
+     "y": 0.3
+    },
+    {
+     "de": 5.0,
+     "ate": 6.4,
+     "texto": "E É RECARREGÁVEL,",
+     "y": 0.3
+    },
+    {
+     "de": 6.4,
+     "ate": 7.3,
+     "texto": "CUMPADI!",
+     "y": 0.3
+    }
+   ]
+  },
+  {
+   "tipo": "mascote",
+   "mascote": "meu-fluxo/parte4/parte4_alpha.webm",
+   "de": 1.7,
+   "ate": 8.5,
+   "fundo": [
+    {
+     "arquivo": "D:/Edição de videos/escova-eletrica/_CLAUDE/shopee-comprador3.mp4",
+     "de": 13.0,
+     "dur": 6.8
+    }
+   ],
+   "posicao": "centro",
+   "altura": 780,
+   "legendas": [
+    {
+     "de": 0.2,
+     "ate": 1.4,
+     "texto": "ESSE E MAIS UM",
+     "y": 0.3
+    },
+    {
+     "de": 1.4,
+     "ate": 1.9,
+     "texto": "MONTE DE",
+     "y": 0.3
+    },
+    {
+     "de": 1.9,
+     "ate": 2.4,
+     "texto": "ACHADINHO",
+     "y": 0.3
+    },
+    {
+     "de": 2.4,
+     "ate": 3.9,
+     "texto": "TÃO LÁ NO GRUPO!",
+     "y": 0.3
+    },
+    {
+     "de": 4.4,
+     "ate": 5.6,
+     "texto": "LINK NO PERFIL,",
+     "y": 0.3
+    },
+    {
+     "de": 5.6,
+     "ate": 6.6,
+     "texto": "CUMPADI!",
+     "y": 0.3
+    }
+   ]
+  }
+ ],
+ "legendas": [],
+ "sfx": true
+}
