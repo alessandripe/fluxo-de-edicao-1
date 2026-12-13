@@ -6,7 +6,7 @@
 - Por causa da camisa verde: Partes 3 em **fundo azul** (ou recorte por IA). Chroma verde apaga a camisa.
 
 ## Visual
-- Texto de produto: Inter Display Bold, branco com contorno preto; preço em amarelo `#FFD23F`.
+- Texto de produto: Inter Display Bold, branco com contorno preto, só o nome do produto. **Sem preço no vídeo.**
 - Legendas: maiúsculas, branco com contorno preto, até ~3 palavras, uma linha, abaixo do queixo do mascote.
 - Sons: whoosh nas trocas de parte, "plim" quando o produto acende ou aparece funcionando. Música: no app do TikTok.
 

@@ -23,7 +23,7 @@ Lidas uma vez por sessão por todas as skills de edição. Mudou uma regra geral
 
 ## 4. Honestidade do produto
 - Só mostrar o que o produto do link dele faz. Vídeos de outras lojas podem mostrar outra variação (ex.: cortina RGB colorida quando a dele é só branca): usar só os trechos que batem com o anúncio dele.
-- Preço e números (metros, modos) vêm do anúncio dele, nunca chutados.
+- **Não pôr preço no vídeo** (muda toda hora). Números do produto (metros, modos, ponteiras) vêm do anúncio dele, nunca chutados.
 - Ele é afiliado Shopee; usar vídeo do anúncio e de compradores é parte do combinado com ele.
 
 ## 5. Estado do vídeo

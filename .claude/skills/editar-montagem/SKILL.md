@@ -1,13 +1,13 @@
 ---
 name: editar-montagem
-description: "Monta o vídeo de produto de até 30 s: recorta o mascote das Partes 3 e 4, junta as 4 partes, põe nome e preço, legendas, whoosh e plim, e entrega o MP4 na pasta do vídeo. Use em /editar-montagem, depois do produto."
+description: "Monta o vídeo de produto de até 30 s: recorta o mascote das Partes 3 e 4, junta as 4 partes, põe o nome do produto, legendas, whoosh e plim, e entrega o MP4 na pasta do vídeo. Use em /editar-montagem, depois do produto."
 ---
 
 # editar-montagem
 
 Junta tudo e entrega um MP4 para o Fellipe assistir. Revisão é pelo chat ("no 0:12 corta antes", "legenda errada no 0:15").
 
-- **Lê:** `projeto.json` (partes, trechos, preço), `meu-fluxo/perfil/mascote.md`, `meu-fluxo/parte4/parte4.json`.
+- **Lê:** `projeto.json` (partes, trechos), `meu-fluxo/perfil/mascote.md`, `meu-fluxo/parte4/parte4.json`.
 - **Escreve:** `_CLAUDE/parte3_alpha.webm`, `_CLAUDE/plano_vNN.json`, entrega `<pasta>\<produto>_vNN.mp4`.
 - **Próximo passo:** `/editar-entrega`.
 
@@ -23,7 +23,7 @@ Exemplos: `meu-fluxo/exemplos/plano-escova-eletrica.json` (formato atual, legend
 2. Recorte o mascote da Parte 3 com `recortar_mascote.py` (em segundo plano). Se a Parte 3 vier com fundo azul ou de cenário, igual funciona.
 3. **Tirar as sobras do Veo:** o Veo põe ~1,5 s parado no começo e uma cena parada no fim. Ache onde a fala começa e termina pelo nível de áudio (`astats` com `highpass=f=300,lowpass=f=3000`, picos acima de ~-25 dB são fala; o fundo musical do Veo fica perto de -40) e deixe ~0,3 s antes e ~0,4 s depois. Não corte palavra.
 4. Monte o plano: Parte 1 (cena) → Parte 2 (produto + textos) → Parte 3 (mascote no canto, `altura` 794) → Parte 4 (de `parte4.json`: centro, `altura` 780). Some as durações: **até 30 s**. Se passar, encurte primeiro a Parte 2 (mínimo 5 s), depois as sobras.
-5. **Textos da Parte 2:** nome curto do produto (58 px, branco) e preço (86 px, amarelo `0xFFD23F`) entrando 1,4 s depois, no alto (y 0,16 e 0,22).
+5. **Texto da Parte 2:** só o nome curto do produto (62 px, branco, y 0,18). **Sem preço** (decisão do Fellipe, 12/2026: o preço muda e o vídeo fica velho).
 6. **Legendas:** a fala vem do prompt do Veo (`roteiro.md` ou o que o Fellipe mandou). Maiúsculas, até ~3 palavras ou ~18 caracteres por vez (mais que isso estoura a largura), uma linha, branco 60 px com contorno preto. Posição: logo abaixo do queixo do mascote (Parte 1: y 0,47; Partes 3 e 4: y 0,30–0,33, acima do mascote). Tempo de cada bloco pela fala (pausas no nível de áudio). Parte 4: copie `legendas_relativas` de `parte4.json` para a parte 4 do plano. Avise que o texto veio do prompt e que, se o Veo falou diferente, ele corrige.
 7. Rode `montar.py`, gere uma folha de 4 quadros e confira: legenda dentro da tela, mascote inteiro, nada nos 15% de baixo.
 8. Grave a entrega com versão nova (`_v01`, `_v02`) na pasta do vídeo e mande no chat.

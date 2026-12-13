@@ -17,7 +17,7 @@ Entrega os trechos de vídeo real do produto. Não monta o vídeo.
    - `…/mms/br-11110105-…mp4` costuma ser o **vídeo do anúncio**; `br-11110103-…` são **vídeos de compradores**.
    - Logo depois de navegar, o JavaScript pode dar erro de outra extensão: tente de novo.
 3. **Baixe tudo num download só.** O Chrome deixa só 1 download automático por site; os seguintes somem sem aviso (nem recarregar resolve, só aba nova). Por isso: num JavaScript, faça `fetch` de todos os vídeos escolhidos, monte um `.tar` simples (cabeçalho ustar de 512 bytes + dados + preenchimento até múltiplo de 512, e 1024 bytes zerados no fim) e baixe como `<produto>-shopee-videos.tar`. No container, `tar -xf`. Para um vídeo só, `fetch → blob → <a download>.click()` basta.
-   - Os vídeos dos compradores aparecem só depois de rolar até as avaliações; o primeiro carregamento às vezes vem sem preço: recarregue.
+   - Os vídeos dos compradores aparecem só depois de rolar até as avaliações; o primeiro carregamento às vezes vem "pela metade" (sem preço nem avaliações): recarregue. Depois de muitas páginas seguidas sem login, a Shopee para de mostrar tudo: peça ao Fellipe para entrar na conta Shopee no Chrome dele (ele mesmo digita a senha).
 4. Os arquivos caem em `C:\Users\felli\Downloads` (pasta aprovada, só leitura). Leia com `device_stage_files` e grave uma cópia em `<pasta>\_CLAUDE\` com `device_commit_files`. Não apague nada do Downloads.
 5. Use pelo menos 2 vídeos (o Fellipe pediu "dois ou mais"): anúncio + comprador, de lojas diferentes se precisar.
 
