@@ -39,5 +39,22 @@
   }
  ],
  "y_legenda": 0.3,
- "pendente": "Recortada do vídeo 16:9 (painel do meio, x=360..910). Quando o Fellipe refizer em 9:16, rodar recortar_mascote.py e trocar o arquivo e os tempos."
+ "pendente": "Recortada do vídeo 16:9 (painel do meio, x=360..910). Quando o Fellipe refizer em 9:16, rodar recortar_mascote.py e trocar o arquivo e os tempos.",
+ "shopee": {
+  "sem_voz": true,
+  "duracao": 4.5,
+  "legendas_relativas": [
+   {
+    "de": 0.2,
+    "ate": 2.2,
+    "texto": "TOCA NO PRODUTO"
+   },
+   {
+    "de": 2.2,
+    "ate": 4.5,
+    "texto": "AQUI EMBAIXO!"
+   }
+  ],
+  "obs": "Na Shopee não pode falar de grupo/outros achadinhos. Ideal: uma Parte 4 própria da Shopee gerada no Veo dizendo 'Gostou? Toca no produto aqui embaixo, cumpadi!'"
+ }
 }

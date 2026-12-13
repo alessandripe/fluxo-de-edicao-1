@@ -9,7 +9,7 @@ Plano (exemplo em ../exemplos/plano-cortina-led.json):
   {"tipo":"produto", "clipes":[{"arquivo":"x.mp4","de":2,"dur":1.5}, ...],
    "textos":[{"texto":"R$ 27,99","de":1.6,"tamanho":86,"cor":"0xFFD23F","y":0.23}]},
   {"tipo":"mascote", "mascote":"parte3_alpha.mov", "de":1.1, "ate":8.6,
-   "fundo":[{"arquivo":"y.mp4","de":16,"dur":7.5}], "posicao":"canto"|"centro", "altura":794}
+   "fundo":[{"arquivo":"y.mp4","de":16,"dur":7.5}], "posicao":"canto"|"centro", "altura":794, "sem_voz":false}
  ],
  cada parte pode ter "legendas":[{"de":0.3,"ate":1.25,"texto":"Ô SÔ,","y":0.47}, ...]
    com tempo RELATIVO ao início da parte já cortada (recomendado), ou
@@ -55,9 +55,9 @@ for i, p in enumerate(plano["partes"]):
         d = p["ate"] - p["de"]; fundo = f"{tmp}/bg{i}.mp4"; concat_clipes(p["fundo"], fundo, tmp)
         alt = p.get("altura", 794)
         pos = "10:H-h+10" if p.get("posicao","canto") == "canto" else "(W-w)/2:H-h+10"
-        run(["-i", fundo, *(["-c:v", "libvpx-vp9"] if p["mascote"].endswith(".webm") else []), "-ss", str(p["de"]), "-t", str(d), "-i", p["mascote"], "-filter_complex",
+        run(["-i", fundo, *(["-c:v", "libvpx-vp9"] if p["mascote"].endswith(".webm") else []), "-ss", str(p["de"]), "-t", str(d), "-i", p["mascote"], *(["-f", "lavfi", "-t", str(d), "-i", "anullsrc=r=48000:cl=stereo"] if p.get("sem_voz") else []), "-filter_complex",
              f"[1:v]fps={FPS},scale=-2:{alt}[m];[0:v][m]overlay={pos}:format=auto,format=yuv420p[v]",
-             "-map", "[v]", "-map", "1:a"] + ENC + ["-shortest", o])
+             "-map", "[v]", "-map", "2:a" if p.get("sem_voz") else "1:a"] + ENC + ["-shortest", o])
     inicios.append(t); t += dur(o); segs.append(o)
 lst = f"{tmp}/l.txt"; open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
 base = f"{tmp}/base.mp4"; run(["-f", "concat", "-safe", "0", "-i", lst] + ENC + [base])

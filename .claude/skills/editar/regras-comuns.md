@@ -26,6 +26,12 @@ Lidas uma vez por sessão por todas as skills de edição. Mudou uma regra geral
 - **Não pôr preço no vídeo** (muda toda hora). Números do produto (metros, modos, ponteiras) vêm do anúncio dele, nunca chutados.
 - Ele é afiliado Shopee; usar vídeo do anúncio e de compradores é parte do combinado com ele.
 
+## 4b. Regras da Shopee Vídeos (vídeo removido em 12/12/2026)
+A Shopee removeu a cortina porque o vídeo e a legenda falavam de "mais achadinhos no grupo". Na Shopee, o vídeo só pode promover **o produto do anúncio vinculado**.
+- **Duas versões de cada vídeo:** `<produto>_vNN_shopee.mp4` (Parte 4 sem voz, legenda "TOCA NO PRODUTO / AQUI EMBAIXO!", `"sem_voz": true` no plano) e `<produto>_vNN_tiktok.mp4` (Parte 4 normal, com o grupo e o link no perfil).
+- Na Shopee: nada de grupo, perfil, "mais achadinhos" ou outros produtos, nem no vídeo nem na legenda do post.
+- Preferir vídeos do **próprio anúncio vinculado** (o link de afiliado dele). Vídeo de outra loja só se for claramente o mesmo produto (mesmo modelo, cor e acessórios).
+
 ## 5. Estado do vídeo
 `_CLAUDE/projeto.json` guarda: produto, links, preço, benefícios, arquivos das Partes 1 e 3, trechos escolhidos, plano de montagem e o status de cada etapa (`pendente`, `aguardando_aprovacao`, `concluido`, `nao_precisa`). É pequeno: pode ler inteiro. Pendências (pedidos ainda não aplicados) ficam em `"pendencias": []`.
 
