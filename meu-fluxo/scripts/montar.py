@@ -11,7 +11,9 @@ Plano (exemplo em ../exemplos/plano-cortina-led.json):
   {"tipo":"mascote", "mascote":"parte3_alpha.mov", "de":1.1, "ate":8.6,
    "fundo":[{"arquivo":"y.mp4","de":16,"dur":7.5}], "posicao":"canto"|"centro", "altura":794}
  ],
- "legendas":[{"de":0.3,"ate":1.25,"texto":"Ô SÔ,","y":0.47}, ...],   # tempo do vídeo final
+ cada parte pode ter "legendas":[{"de":0.3,"ate":1.25,"texto":"Ô SÔ,","y":0.47}, ...]
+   com tempo RELATIVO ao início da parte já cortada (recomendado), ou
+ "legendas":[...] no nível de cima, com tempo do vídeo final.
  "sfx": true   # whoosh nas trocas e "plim" 1,9 s depois do início do produto
 }
 Tempos das partes "cena"/"mascote" são do arquivo original (corta silêncio do Veo).
@@ -59,7 +61,11 @@ for i, p in enumerate(plano["partes"]):
     inicios.append(t); t += dur(o); segs.append(o)
 lst = f"{tmp}/l.txt"; open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
 base = f"{tmp}/base.mp4"; run(["-f", "concat", "-safe", "0", "-i", lst] + ENC + [base])
-vf = ",".join(draw(l["texto"], l["de"], l["ate"], l.get("y", 0.47)) for l in plano.get("legendas", [])) or "null"
+legs = list(plano.get("legendas", []))  # tempo do vídeo final
+for k, p in enumerate(plano["partes"]):     # ou relativas ao início da parte (mais seguro)
+    for l in p.get("legendas", []):
+        legs.append({**l, "de": l["de"] + inicios[k], "ate": l["ate"] + inicios[k]})
+vf = ",".join(draw(l["texto"], l["de"], l["ate"], l.get("y", 0.47)) for l in legs) or "null"
 # sons
 aqui = os.path.dirname(os.path.abspath(__file__))
 run(["-f","lavfi","-i","anoisesrc=d=0.6:c=pink:a=0.6","-af","bandpass=f=1200:w=900,afade=t=in:d=0.35,afade=t=out:st=0.35:d=0.25,volume=0.8","-ar","48000","-ac","2",f"{tmp}/whoosh.wav"])
@@ -71,7 +77,7 @@ if plano.get("sfx", True):
 ins = ["-i", base]; fl = []
 for k, (f, s) in enumerate(ev):
     ms = int(max(0, s) * 1000); ins += ["-i", f]; fl.append(f"[{k+1}]adelay={ms}|{ms}[e{k}]")
-fl.append(f"[0:a]" + "".join(f"[e{k}]" for k in range(len(ev))) + f"amix=inputs={len(ev)+1}:normalize=0,alimiter=limit=0.95[a]")
+fl.append(f"[0:a]" + "".join(f"[e{k}]" for k in range(len(ev))) + f"amix=inputs={len(ev)+1}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
 fl.append(f"[0:v]{vf}[v]")
 run(ins + ["-filter_complex", ";".join(fl), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", saida])
 print("ok", saida, f"{dur(saida):.1f}s", "inicios das partes:", [round(x, 2) for x in inicios])
